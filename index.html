@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10101b">
+<title>Diamond World BD</title>
+<style>
+:root{--bg:#0b0b14;--panel:#171725;--panel2:#202033;--gold:#ffca45;--red:#ed3449;--text:#f7f7fb;--muted:#a9a9bb;--green:#21c47b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#3b1428 0,#11111d 38%,#090910 80%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:82px}
+header{position:sticky;top:0;z-index:5;background:#10101bea;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff14;padding:12px 15px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#ffca45,#ed3449);display:grid;place-items:center;color:#16111a;font-weight:1000;font-size:20px;box-shadow:0 4px 18px #ed344955}.brand-name{font-weight:900;letter-spacing:.4px}.brand-name small{display:block;color:var(--gold);font-size:10px;letter-spacing:2px}
+.top-actions{display:flex;gap:8px}.mini-btn{border:1px solid #ffffff22;background:#202033;color:white;border-radius:10px;padding:9px 11px;font-weight:700}
+main{max-width:900px;margin:auto;padding:14px}
+.hero{height:165px;border-radius:18px;overflow:hidden;position:relative;margin:4px 0 16px;background:linear-gradient(110deg,#4a1024,#151525 55%,#33220c);border:1px solid #ffffff20}
+.slide{display:none;height:100%;padding:23px;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#120d18aa,#120d1866)}.slide.active{display:flex}.slide h2{font-size:24px;margin:0 0 7px;line-height:1.15}.slide p{margin:0;color:#e2dce8;font-size:13px}.hero-art{font-size:58px;filter:drop-shadow(0 5px 15px #0008)}.dots{position:absolute;bottom:9px;left:0;right:0;display:flex;justify-content:center;gap:6px}.dot{width:7px;height:7px;border-radius:20px;background:#ffffff55}.dot.on{width:20px;background:var(--gold)}
+.garena-bg{position:fixed;inset:0;pointer-events:none;z-index:-1;display:grid;place-items:center;opacity:.035;font-size:clamp(70px,18vw,180px);font-weight:1000;letter-spacing:-8px;transform:rotate(-18deg)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 10px}.section-head h3{margin:0;font-size:17px}.section-head span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cat{background:linear-gradient(145deg,#202033,#151521);border:1px solid #ffffff14;border-radius:15px;padding:15px 12px;min-height:105px;text-align:left;color:white;cursor:pointer;display:flex;gap:11px;align-items:center;transition:.15s}
+.cat:active{transform:scale(.98)}.cat-icon{width:46px;height:46px;flex:none;border-radius:13px;display:grid;place-items:center;background:#ed344922;font-size:24px}.cat b{display:block;font-size:14px}.cat small{color:var(--muted);font-size:11px}
+.page{display:none}.page.active{display:block}.back{border:0;background:transparent;color:var(--gold);padding:8px 0;font-weight:800}.product{background:var(--panel);border:1px solid #ffffff14;border-radius:14px;padding:14px;margin:9px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}.product p{margin:4px 0 0;color:var(--muted);font-size:12px}.price{font-weight:900;color:var(--gold);white-space:nowrap}.buy{background:linear-gradient(135deg,#ffca45,#ff8c36);color:#21140a;border:0;padding:9px 13px;border-radius:9px;font-weight:900;margin-top:8px}
+.panel{background:var(--panel);border:1px solid #ffffff14;border-radius:15px;padding:15px;margin:10px 0}.field{width:100%;padding:12px;border:1px solid #ffffff22;border-radius:10px;background:#10101b;color:white;margin:6px 0 12px;outline:none}.primary{background:linear-gradient(135deg,#ffca45,#ff8c36);color:#21140a;border:0;border-radius:10px;padding:12px 15px;font-weight:900;width:100%}
+.muted{color:var(--muted);font-size:12px}.payrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pay{padding:12px;background:#222236;border-radius:10px;border:1px solid #ffffff18}.pay b{display:block;color:var(--gold)}.contact a{color:#ffd46a;text-decoration:none;display:block;padding:6px 0}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#11111df2;backdrop-filter:blur(12px);border-top:1px solid #ffffff18;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 5px max(8px,env(safe-area-inset-bottom))}
+nav button{background:none;border:0;color:#aaaabd;font-size:10px;font-weight:700;display:grid;gap:3px;justify-items:center}nav button span{font-size:19px}nav button.active{color:var(--gold)}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modal-box{width:100%;max-width:390px;background:#191927;border:1px solid #ffffff22;border-radius:18px;padding:18px}.modal-head{display:flex;justify-content:space-between;align-items:center}.close{background:none;border:0;color:white;font-size:24px}
+.notice{padding:10px;border-radius:10px;background:#ffca4515;color:#ffe4a0;font-size:12px;margin:10px 0}
+/* Portrait phone layout: optimized for 9:16 screens (e.g. 360×640 /  405×720) */
+html{min-height:100%;background:#090910}
+body{width:100%;max-width:430px;min-height:100svh;margin:0 auto;overflow-x:hidden;position:relative;background:radial-gradient(circle at 50% -10%,#3b1428 0,#11111d 38%,#090910 80%);box-shadow:0 0 34px #0008}
+header{width:100%;max-width:430px;margin:0 auto}
+main{width:100%;max-width:430px;margin:0 auto;padding:12px}
+.hero{height:clamp(135px,26vw,165px);aspect-ratio:16/7}
+.slide{padding:clamp(14px,4vw,23px)}
+.slide h2{font-size:clamp(19px,5.8vw,24px)}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.cat{min-height:94px;padding:12px 9px;gap:8px}
+.cat-icon{width:40px;height:40px;font-size:21px}
+nav{left:50%;right:auto;transform:translateX(-50%);width:100%;max-width:430px}
+.modal{left:50%;right:auto;transform:translateX(-50%);width:100%;max-width:430px}
+@media(min-width:650px){body{min-height:100svh}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{height:165px}.slide h2{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="garena-bg">GARENA</div>
+<header>
+ <div class="brand"><div class="brand-mark">DW</div><div class="brand-name">DIAMOND WORLD BD<small>GAMING TOP UP STORE</small></div></div>
+ <div class="top-actions"><button class="mini-btn" onclick="openLogin()">Login</button><button class="mini-btn" onclick="openAdmin()">Admin</button></div>
+</header>
+<main>
+ <section id="homePage" class="page active">
+  <div class="hero" aria-label="Promotional banner">
+   <div class="slide active"><div><h2>DIAMOND WORLD BD</h2><p>Fast • Secure • Trusted Top Up</p></div><div class="hero-art">💎</div></div>
+   <div class="slide"><div><h2>WEEKLY & MONTHLY</h2><p>Membership offers available</p></div><div class="hero-art">🎁</div></div>
+   <div class="slide"><div><h2>FREE FIRE TOP UP</h2><p>Choose your package and order</p></div><div class="hero-art">🔥</div></div>
+   <div class="dots"><i class="dot on"></i><i class="dot"></i><i class="dot"></i></div>
+  </div>
+  <div class="section-head"><h3>সব ক্যাটাগরি</h3><span>একটি ক্যাটাগরি বেছে নিন</span></div>
+  <div class="grid" id="categoryGrid"></div>
+  <div class="section-head"><h3>যোগাযোগ</h3><span>Support</span></div>
+  <div class="panel contact"><a href="tel:01955830913">☎ 01955830913</a><a href="https://wa.me/88014035376427" target="_blank">WhatsApp: 01403576427</a><div class="payrow"><div class="pay"><b>Rocket</b>01403576427</div><div class="pay"><b>Nagad</b>01778124582</div></div></div>
+ </section>
+ <section id="categoryPage" class="page">
+  <button class="back" onclick="showPage('homePage')">← Home / সব ক্যাটাগরি</button>
+  <div class="section-head"><h3 id="categoryTitle">Category</h3><span>প্যাকেজ নির্বাচন করুন</span></div>
+  <div id="products"></div>
+  <div class="notice">অর্ডার দেওয়ার আগে সঠিক Player UID এবং প্যাকেজ যাচাই করুন।</div>
+ </section>
+ <section id="walletPage" class="page">
+  <div class="section-head"><h3>My Wallet</h3><span>Wallet</span></div>
+  <div class="panel"><h2>৳ <span id="walletBalance">0.00</span></h2><p class="muted">Demo wallet balance</p><button class="primary" onclick="alert('Wallet add-money request demo. Payment gateway সংযুক্ত হলে এটি চালু হবে।')">Add Money</button></div>
+  <div class="panel"><b>Payment Methods</b><div class="payrow" style="margin-top:10px"><div class="pay"><b>Rocket</b>01403576427</div><div class="pay"><b>Nagad</b>01778124582</div></div></div>
+ </section>
+ <section id="ordersPage" class="page"><div class="section-head"><h3>My Orders</h3><span>Order history</span></div><div id="orderList" class="panel muted">এখনো কোনো অর্ডার নেই।</div></section>
+ <section id="profilePage" class="page">
+  <div class="section-head"><h3>My Profile</h3><span>Account</span></div>
+  <div class="panel"><div id="profileStatus">আপনি Guest হিসেবে আছেন।</div><button class="primary" style="margin-top:12px" onclick="openLogin()">Login / Register</button></div>
+  <div class="panel contact"><b>Customer Support</b><a href="tel:01955830913">01955830913</a><a href="https://wa.me/88014035376427" target="_blank">WhatsApp 01403576427</a></div>
+ </section>
+</main>
+<nav>
+ <button class="active" data-page="homePage" onclick="navTo('homePage',this)"><span>⌂</span>Home</button>
+ <button data-page="walletPage" onclick="navTo('walletPage',this)"><span>▣</span>Wallet</button>
+ <button data-page="ordersPage" onclick="navTo('ordersPage',this)"><span>🧾</span>My Order</button>
+ <button data-page="profilePage" onclick="navTo('profilePage',this)"><span>♙</span>Profile</button>
+ <button onclick="openLogin()"><span>⇥</span>Login</button>
+</nav>
+<div class="modal" id="loginModal"><div class="modal-box"><div class="modal-head"><h3>Login / Register</h3><button class="close" onclick="closeModal('loginModal')">×</button></div><label>নাম</label><input class="field" id="userName" placeholder="আপনার নাম"><label>মোবাইল নম্বর</label><input class="field" id="userPhone" placeholder="01XXXXXXXXX"><label>পাসওয়ার্ড</label><input class="field" id="userPass" type="password" placeholder="Password"><button class="primary" onclick="login()">Continue</button><p class="muted">এটি আপাতত demo login; আসল account নিরাপত্তার জন্য backend লাগবে।</p></div></div>
+<div class="modal" id="adminModal"><div class="modal-box"><div class="modal-head"><h3>Admin Panel</h3><button class="close" onclick="closeModal('adminModal')">×</button></div><label>Admin username</label><input class="field" id="adminUser" placeholder="Username"><label>Admin password</label><input class="field" id="adminPass" type="password" placeholder="Password"><button class="primary" onclick="adminLogin()">Login to Admin</button><div id="adminArea" style="display:none"><div class="notice">Demo admin view — এই browser-এ তৈরি হওয়া অর্ডারগুলো দেখুন।</div><div id="adminOrders" class="muted"></div><button class="primary" style="margin-top:12px" onclick="closeModal('adminModal')">Close panel</button></div><p class="muted">Demo credentials: admin / DWBD-demo-2026</p></div></div>
+<div class="modal" id="orderModal"><div class="modal-box"><div class="modal-head"><h3>অর্ডার নিশ্চিত করুন</h3><button class="close" onclick="closeModal('orderModal')">×</button></div><div id="orderProduct"></div><label>Free Fire Player UID</label><input class="field" id="playerUid" placeholder="Player UID"><label>Payment method</label><select class="field" id="paymentMethod"><option>Rocket</option><option>Nagad</option></select><label>যে নম্বর থেকে Send Money করবেন</label><input class="field" id="senderPhone" placeholder="01XXXXXXXXX"><label>Transaction ID</label><input class="field" id="trxId" placeholder="TrxID"><button class="primary" onclick="placeOrder()">Submit Order</button><p class="muted">এটি demo order form; টাকা নেওয়া বা top-up স্বয়ংক্রিয়ভাবে হবে না।</p></div></div>
+<script>
+const cats=[
+ {id:'uid',name:'UID Diamond Top Up',icon:'💎',desc:'Player UID দিয়ে ডায়মন্ড'},
+ {id:'weekly',name:'Weekly Membership',icon:'📅',desc:'Weekly membership'},
+ {id:'monthly',name:'Monthly Membership',icon:'🗓️',desc:'Monthly membership'},
+ {id:'airdrop',name:'Airdrop',icon:'🎁',desc:'Special airdrop offers'},
+ {id:'level',name:'Level Up Pass',icon:'🚀',desc:'Level up pass'},
+ {id:'friday',name:'Friday Offer',icon:'⚡',desc:'Friday special deals'},
+ {id:'special',name:'Special Offer',icon:'🔥',desc:'Limited time offers'},
+ {id:'other',name:'Other Items',icon:'🛍️',desc:'More game items'}
+];
+const products={
+ uid:[['100 Diamonds','৳ 75'],['210 Diamonds','৳ 150'],['530 Diamonds','৳ 370'],['1080 Diamonds','৳ 740'],['Weekly Lite','৳ 40']],
+ weekly:[['Weekly Membership','৳ 160'],['Weekly Lite Membership','৳ 40']],
+ monthly:[['Monthly Membership','৳ 790']],
+ airdrop:[['Airdrop 1','৳ 25'],['Airdrop 2','৳ 50'],['Airdrop Special','৳ 100']],
+ level:[['Level Up Pass','৳ 250'],['Level Up Pass Plus','৳ 450']],
+ friday:[['Friday Offer 1','৳ 99'],['Friday Offer 2','৳ 149']],
+ special:[['Special Bundle','৳ 199'],['Limited Offer','৳ 299']],
+ other:[['Custom Package','Contact support']]
+};
+let selected=null, orders=[], user=null;
+const grid=document.getElementById('categoryGrid');
+cats.forEach(c=>{let b=document.createElement('button');b.className='cat';b.innerHTML=`<span class="cat-icon">${c.icon}</span><span><b>${c.name}</b><small>${c.desc}</small></span>`;b.onclick=()=>openCategory(c.id);grid.appendChild(b)});
+function showPage(id){document.querySelectorAll('main .page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function navTo(id,btn){showPage(id);document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function openCategory(id){let c=cats.find(x=>x.id===id);document.getElementById('categoryTitle').textContent=c.name;let el=document.getElementById('products');el.innerHTML='';(products[id]||[]).forEach((p,i)=>{let d=document.createElement('div');d.className='product';d.innerHTML=`<div><b>${p[0]}</b><p>${c.name}</p></div><div style="text-align:right"><div class="price">${p[1]}</div><button class="buy">Order Now</button></div>`;d.querySelector('button').onclick=()=>startOrder(c.name,p[0],p[1]);el.appendChild(d)});showPage('categoryPage');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));document.querySelector('nav button[data-page="homePage"]').classList.add('active')}
+function openLogin(){document.getElementById('loginModal').classList.add('show')}
+function openAdmin(){document.getElementById('adminModal').classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function login(){let n=document.getElementById('userName').value.trim(),p=document.getElementById('userPhone').value.trim();if(!n||!p){alert('নাম ও মোবাইল নম্বর দিন');return}user={name:n,phone:p};document.getElementById('profileStatus').textContent=n+' • '+p;closeModal('loginModal');alert('Demo login successful')}
+function adminLogin(){if(document.getElementById('adminUser').value==='admin'&&document.getElementById('adminPass').value==='DWBD-demo-2026'){document.getElementById('adminArea').style.display='block';document.getElementById('adminOrders').innerHTML=orders.length?orders.map(o=>`${o.name} | UID: ${o.uid} | ${o.price} | ${o.status}`).join('<br>'):'কোনো অর্ডার নেই';}else alert('ভুল username অথবা password')}
+function startOrder(cat,name,price){selected={cat,name,price};document.getElementById('orderProduct').innerHTML=`<b>${name}</b> — <span class="price">${price}</span><p class="muted">${cat}</p>`;document.getElementById('orderModal').classList.add('show')}
+function placeOrder(){let uid=document.getElementById('playerUid').value.trim(),phone=document.getElementById('senderPhone').value.trim(),trx=document.getElementById('trxId').value.trim();if(!uid||!phone||!trx){alert('UID, sender number এবং TrxID পূরণ করুন');return}let o={name:selected.name,cat:selected.cat,price:selected.price,uid,phone,trx,payment:document.getElementById('paymentMethod').value,status:'Pending'};orders.unshift(o);document.getElementById('orderList').innerHTML=orders.map(x=>`<div style="padding:8px 0;border-bottom:1px solid #ffffff18"><b>${x.name}</b><br><span class="muted">UID: ${x.uid} • ${x.payment} • ${x.status}</span><br><span class="price">${x.price}</span></div>`).join('');closeModal('orderModal');alert('Demo order saved. Payment/top-up এখনো স্বয়ংক্রিয় নয়।')}
+let slide=0;setInterval(()=>{let s=[...document.querySelectorAll('.slide')],d=[...document.querySelectorAll('.dot')];s[slide].classList.remove('active');d[slide].classList.remove('on');slide=(slide+1)%s.length;s[slide].classList.add('active');d[slide].classList.add('on')},3000);
+</script>
+</body></html>
